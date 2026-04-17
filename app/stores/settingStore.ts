@@ -1,5 +1,4 @@
 import { defineStore } from "pinia";
-import type { PermissionItem } from "../composables/usePermissions";
 
 type LoadingState = {
   title: string;
@@ -21,7 +20,6 @@ export type MenuItem = {
 type SettingState = {
   loading: LoadingState;
   menu: MenuItem[];
-  permissions: PermissionItem[];
   current_permission: number;
 };
 
@@ -35,7 +33,6 @@ export const useSettingStore = defineStore("setting", {
       transparent: false,
     },
     menu: [],
-    permissions: [],
     current_permission: 0,
   }),
   actions: {
@@ -48,9 +45,6 @@ export const useSettingStore = defineStore("setting", {
     setMenu(value?: MenuItem[] | null) {
       this.menu = Array.isArray(value) ? value : [];
     },
-    setPermissions(value?: PermissionItem[] | null) {
-      this.permissions = Array.isArray(value) ? value : [];
-    },
     setCurrentPermission(value: number) {
       this.current_permission = value;
     },
@@ -58,7 +52,6 @@ export const useSettingStore = defineStore("setting", {
   getters: {
     isLoading: state => state.loading.isActive,
     menuItems: state => state.menu,
-    menuPermissions: state => state.permissions,
     currentPermission: state => {
       const PERMISSION_STATE = { NO_ACCESS: 0, VIEW: 1, EDIT: 2 };
       return state.current_permission === PERMISSION_STATE.EDIT;
